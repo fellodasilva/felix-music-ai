@@ -5,75 +5,52 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Felix Music AI</title>
 <style>
-*{box-sizing:border-box}
-body{
-  margin:0;
-  font-family:Arial,sans-serif;
-  background:#101426;
-  color:white;
-  padding:20px;
+body {
+  background: #101020;
+  color: white;
+  font-family: Arial, sans-serif;
+  text-align: center;
+  padding: 20px;
 }
-.container{
-  max-width:600px;
-  margin:auto;
+.container {
+  max-width: 500px;
+  margin: auto;
+  background: #20203a;
+  padding: 20px;
+  border-radius: 15px;
 }
-header{
-  text-align:center;
-  padding:25px 10px;
+textarea, select {
+  width: 100%;
+  padding: 12px;
+  margin: 10px 0;
+  box-sizing: border-box;
+  border-radius: 8px;
 }
-h1{color:#8b9cff;font-size:30px}
-.subtitle{color:#c5c9dc}
-.card{
-  background:#1d2540;
-  padding:20px;
-  border-radius:15px;
-  margin:18px 0;
+button, .voice-link {
+  display: block;
+  width: 100%;
+  padding: 14px;
+  margin-top: 15px;
+  background: #7657ff;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  font-size: 16px;
+  text-decoration: none;
+  box-sizing: border-box;
 }
-label{
-  display:block;
-  margin:15px 0 8px;
-  font-weight:bold;
-}
-textarea,select,input{
-  width:100%;
-  padding:13px;
-  border:1px solid #465071;
-  border-radius:9px;
-  background:#11182d;
-  color:white;
-  font-size:16px;
-}
-textarea{height:150px;resize:vertical}
-button{
-  width:100%;
-  padding:15px;
-  margin-top:18px;
-  border:0;
-  border-radius:10px;
-  background:#6578ff;
-  color:white;
-  font-size:17px;
-  font-weight:bold;
-}
-.small{color:#b7bfd8;font-size:13px}
 </style>
 </head>
 <body>
 <div class="container">
-
-<header>
 <h1>🎵 Felix Music AI</h1>
-<p class="subtitle">Your Lyrics. Your Style. Your Voice.</p>
-</header>
+<p>Your Music, Your Voice</p>
 
-<div class="card">
-<h2>Create Your Song</h2>
+<h3>Write Your Lyrics</h3>
+<textarea rows="7" placeholder="Write your song lyrics here..."></textarea>
 
-<label for="lyrics">Enter Your Lyrics</label>
-<textarea id="lyrics" placeholder="Write your song lyrics here..."></textarea>
-
-<label for="style">Choose Music Style</label>
-<select id="style">
+<h3>Select Music Style</h3>
+<select>
 <option>Kamba Benga</option>
 <option>Gospel</option>
 <option>Afrobeat</option>
@@ -82,35 +59,13 @@ button{
 <option>Kenyan Benga</option>
 </select>
 
-<label for="voice">My Voice Recording</label>
-<input type="file" id="voice" accept="audio/*">
-<p class="small">Your own authorized voice recording will be used when voice training is connected.</p>
+<a class="voice-link" href="voice.html">🎙️ Open My Voice Studio</a>
 
-<div class="card">
-<h3>🎙️ My Voice Profile</h3>
-<p id="voiceStatus">My Voice — Not trained yet</p>
+<button onclick="alert('Music generation engine is not connected yet.')">
+Generate Song
+</button>
+
+<p>My Voice Profile: Not trained yet</p>
 </div>
-
-<button onclick="generateSong()">Generate Song</button>
-<p class="small">Music generation engine is not connected yet.</p>
-</div>
-
-<footer style="text-align:center;color:#929bb8;padding:20px">
-Felix Music AI © 2026
-</footer>
-
-</div>
-
-<script>
-function generateSong(){
-  alert("Felix Music AI is ready for the next step. We still need to connect the music generation engine.");
-}
-document.getElementById("voice").addEventListener("change",function(){
-  if(this.files.length){
-    document.getElementById("voiceStatus").textContent =
-      "Recording selected: " + this.files[0].name;
-  }
-});
-</script>
 </body>
-  </html>
+</html>
